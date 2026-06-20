@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multicotizador de Seguros – Cotiza con IA</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-section="main-quote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          <span>Main Quote</span>
+        </a>
+        <a href="#" class="nav-item" data-section="generador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span>Generador</span>
+        </a>
+        <a href="#" class="nav-item" data-section="leads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Leads</span>
+        </a>
+        <a href="#" class="nav-item" data-section="historial">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Historial</span>
+        </a>
+        <a href="#" class="nav-item" data-section="cartera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+          <span>Cartera</span>
+        </a>
+        <a href="#" class="nav-item" data-section="pagos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+          </svg>
+          <span>Pagos</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="breadcrumb">IA Asistente</span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb">IA Asistente</span>
+        </div>
+        <div class="topbar-center">
+          <div class="model-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            <span>Model: 3.7 Pro</span>
+            <span class="model-tokens">Max: 112 K</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="date-display" id="currentDate"></span>
+          <div class="user-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>User Sandria</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero section -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-title-block">
+            <h1 class="hero-title">MULTICOTIZADOR DE SEGUROS</h1>
+            <h2 class="hero-subtitle">Cotiza con <span class="ia-text">IA</span></h2>
+          </div>
+
+          <!-- Status indicators -->
+          <div class="status-indicators">
+            <div class="status-card active-status">
+              <div class="status-ring green">
+                <div class="status-dot"></div>
+              </div>
+              <span>Activo</span>
+            </div>
+            <div class="status-card">
+              <div class="status-ring orange">
+                <div class="status-dot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search box -->
+        <div class="search-box glass">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="vehicleInput"
+            class="search-input"
+            placeholder="Escribe tu vehículo – marca, modelo, año..."
+            autocomplete="off"
+          />
+          <div class="search-suggestions" id="searchSuggestions"></div>
+        </div>
+
+        <!-- CTA button -->
+        <button class="btn-cta" id="btnCotizar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          COTIZAR CON IA
+        </button>
+
+        <!-- Secondary actions -->
+        <div class="secondary-actions">
+          <button class="btn-secondary" id="btnBusca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Busca Compañía
+          </button>
+          <button class="btn-secondary" id="btnHistorial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Ver Historial
+          </button>
+        </div>
+      </section>
+
+      <!-- Feature cards -->
+      <section class="features">
+        <div class="feature-card glass" data-type="auto">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5"/>
+              <circle cx="16" cy="17" r="2"/>
+              <circle cx="9" cy="17" r="2"/>
+              <path d="M3 9h18"/>
+            </svg>
+          </div>
+          <h3>Cotiza con IA</h3>
+          <p>Cotización inteligente manual para tu vehículo asistida por IA.</p>
+        </div>
+
+        <div class="feature-card glass" data-type="manual">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <h3>Manual</h3>
+          <p>Llena cotizaciones mediante un formulario editable.</p>
+        </div>
+
+        <div class="feature-card glass" data-type="cartera">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <h3>Cartera</h3>
+          <p>Mapea tu cartera y consultas previas fácilmente.</p>
+        </div>
+
+        <div class="feature-card glass" data-type="dashboard">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </div>
+          <h3>Dashboard</h3>
+          <p>Consulta estadísticas, póblicas y métricas en tiempo real.</p>
+        </div>
+
+        <div class="feature-card glass" data-type="comunidad">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Comunidad</h3>
+          <p>Accede a la plataforma funcional de corrección de comunidad.</p>
+        </div>
+
+        <div class="feature-card glass" data-type="soporte">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <h3>Soporte</h3>
+          <p>Resuelve dudas sobre seguros con soporte de agentes IA.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal de cotización -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal glass">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h2 class="modal-title">Cotización IA</h2>
+      <div class="modal-body" id="modalBody">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Procesando tu solicitud con IA...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
